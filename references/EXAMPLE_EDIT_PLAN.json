@@ -1,0 +1,142 @@
+{
+  "schema_version": "slide-plan/1.0",
+  "case_id": "synthetic-example",
+  "mode": "edit",
+  "title": "Synthetic Example (edited)",
+  "paper": "paper.md",
+  "base_deck": "starter.pptx",
+  "keep_unlisted": true,
+  "constraints": {
+    "audience": "synthetic test",
+    "duration_min": 2,
+    "slide_count": 5,
+    "language": "en"
+  },
+  "operations": [
+    {
+      "action": "keep",
+      "base_index": 1,
+      "role": "title",
+      "source": {
+        "type": "text",
+        "page": 1,
+        "section": "Results",
+        "quote": "The baseline reaches 70.0% accuracy, while the proposed method reaches 75.0% (difference 5.0 percentage points, p = 0.02)."
+      }
+    },
+    {
+      "action": "edit",
+      "base_index": 2,
+      "role": "methods",
+      "title": "Synthetic methods (edited)",
+      "bullets": [
+        "Baseline uses n = 40 synthetic examples.",
+        "Proposed method uses n = 40 synthetic examples.",
+        "Report the mean of three synthetic runs."
+      ],
+      "notes": "This page keeps the starting-deck layout. Only the title, bullets and notes are replaced. The two groups both use 40 synthetic examples, and the example reports the mean of three synthetic runs.",
+      "claims": [
+        {
+          "claim": "Both groups use n = 40 synthetic examples.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Methods",
+            "quote": "The baseline uses n = 40 examples and the proposed method uses n = 40 examples."
+          }
+        },
+        {
+          "claim": "Report the mean of three synthetic runs.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Methods",
+            "quote": "We report the mean of three synthetic runs."
+          }
+        }
+      ]
+    },
+    {
+      "action": "new",
+      "id": "R1",
+      "insert_after": 2,
+      "layout": "Title and Content",
+      "role": "results",
+      "title": "Synthetic result (inserted)",
+      "bullets": [
+        "Baseline: 70.0%.",
+        "Proposed: 75.0%.",
+        "Difference: 5.0 percentage points, p = 0.02."
+      ],
+      "notes": "This page was inserted after the methods page using a starting-deck layout. The invented means are 70.0 and 75.0 percent, a difference of 5.0 percentage points. The p value is part of the synthetic note and should not be interpreted as evidence.",
+      "claims": [
+        {
+          "claim": "Baseline: 70.0%.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The baseline reaches 70.0% accuracy, while the proposed method reaches 75.0% (difference 5.0 percentage points, p = 0.02)."
+          }
+        },
+        {
+          "claim": "Proposed: 75.0%.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The baseline reaches 70.0% accuracy, while the proposed method reaches 75.0% (difference 5.0 percentage points, p = 0.02)."
+          }
+        }
+      ]
+    },
+    {
+      "action": "new",
+      "id": "L1",
+      "insert_after": "R1",
+      "layout": "Title and Content",
+      "role": "limitations",
+      "title": "Synthetic limitations (inserted)",
+      "bullets": [
+        "Only two groups.",
+        "No external validation.",
+        "The numbers are invented."
+      ],
+      "notes": "This page was inserted after the new result page. It states the boundaries: only two groups, no external validation and invented numbers. The example is not designed to support a scientific conclusion.",
+      "claims": [
+        {
+          "claim": "Only two groups and no external validation.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Limitations",
+            "quote": "The example has only two groups and no external validation."
+          }
+        },
+        {
+          "claim": "The numbers are invented.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Limitations",
+            "quote": "The numbers are invented for testing."
+          }
+        }
+      ]
+    },
+    {
+      "action": "keep",
+      "base_index": 3,
+      "role": "conclusion",
+      "source": {
+        "type": "text",
+        "page": 1,
+        "section": "Conclusion",
+        "quote": "The difference is 5.0 percentage points."
+      }
+    }
+  ],
+  "uncertainties": [
+    "Synthetic edit example only."
+  ]
+}

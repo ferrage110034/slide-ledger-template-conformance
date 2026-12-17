@@ -1,0 +1,242 @@
+{
+  "schema_version": "slide-plan/1.0",
+  "case_id": "synthetic-example",
+  "mode": "build",
+  "title": "Synthetic Example: 70.0% to 75.0%",
+  "paper": "paper.md",
+  "template": "template.pptx",
+  "constraints": {
+    "audience": "synthetic test",
+    "duration_min": 3,
+    "slide_count": 6,
+    "language": "en",
+    "show_source_footer": true
+  },
+  "slides": [
+    {
+      "id": "S1",
+      "role": "title",
+      "layout": "Title Slide",
+      "title": "Synthetic Example: 70.0% to 75.0%",
+      "subtitle": "Example Author, Second Author | Synthetic test",
+      "notes": "This is a synthetic example, not a research result. The two invented means are 70.0 percent and 75.0 percent. I will use it only to demonstrate the command chain from a paper to an editable deck with evidence and a rendered preview.",
+      "source": {
+        "type": "text",
+        "page": 1,
+        "section": "Abstract",
+        "quote": "This synthetic note exists only to exercise the SlideLedger commands."
+      }
+    },
+    {
+      "id": "S2",
+      "role": "methods",
+      "layout": "Title and Content",
+      "title": "The synthetic comparison uses two groups",
+      "bullets": [
+        "Baseline uses n = 40 synthetic examples.",
+        "Proposed method uses n = 40 synthetic examples.",
+        "Report the mean of three synthetic runs."
+      ],
+      "notes": "The comparison is deliberately simple so the commands are easy to inspect. Both groups use 40 synthetic examples. The numbers are invented and are not designed to support a scientific claim. The next page shows the two invented means and the stated difference.",
+      "claims": [
+        {
+          "claim": "Baseline uses n = 40 synthetic examples.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The baseline uses n = 40 examples and the proposed method uses n = 40 examples."
+          }
+        },
+        {
+          "claim": "Proposed method uses n = 40 synthetic examples.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The baseline uses n = 40 examples and the proposed method uses n = 40 examples."
+          }
+        },
+        {
+          "claim": "Report the mean of three synthetic runs.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "We report the mean of three synthetic runs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "role": "results",
+      "layout": "Two Content",
+      "title": "The invented difference is 5.0 points",
+      "bullets": [
+        "Baseline: 70.0%.",
+        "Proposed: 75.0%.",
+        "Difference: 5.0 percentage points, p = 0.02."
+      ],
+      "visual": {
+        "type": "image",
+        "path": "figure1.png",
+        "caption": "Synthetic Figure 1: mean accuracy (invented data).",
+        "alt": "Bar chart of two invented means, 70.0 and 75.0 percent.",
+        "source": {
+          "type": "figure",
+          "page": 1,
+          "label": "Figure 1",
+          "quote": "Figure 1 shows the two means."
+        }
+      },
+      "notes": "The figure is synthetic. The baseline mean is 70.0 percent and the proposed mean is 75.0 percent, a stated difference of 5.0 percentage points. The note also reports p equals 0.02, but the text says the example is not designed to establish significance. I would not draw a scientific conclusion from this example.",
+      "claims": [
+        {
+          "claim": "Baseline: 70.0%.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The baseline reaches 70.0% accuracy, while the proposed method reaches 75.0% (difference 5.0 percentage points, p = 0.02)."
+          }
+        },
+        {
+          "claim": "Proposed: 75.0%.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The baseline reaches 70.0% accuracy, while the proposed method reaches 75.0% (difference 5.0 percentage points, p = 0.02)."
+          }
+        },
+        {
+          "claim": "Difference: 5.0 percentage points, p = 0.02.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The baseline reaches 70.0% accuracy, while the proposed method reaches 75.0% (difference 5.0 percentage points, p = 0.02)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "role": "results",
+      "layout": "Title and Content",
+      "title": "Table 1 repeats the invented means",
+      "table": {
+        "data_path": "table1.csv",
+        "header": true,
+        "caption": "Synthetic Table 1: invented group sizes and means.",
+        "source": {
+          "type": "table",
+          "page": 1,
+          "label": "Table 1",
+          "quote": "Table 1 reports the same values."
+        }
+      },
+      "notes": "This is a native editable table built from the CSV in the example folder. It repeats the same invented values as the figure: 70.0 and 75.0. The table is auto-sized and vertically centered. The audit reads the CSV copy under assets/data to trace the two means.",
+      "claims": [
+        {
+          "claim": "Table 1 repeats the invented means.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "Table 1 reports the same values."
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "role": "limitations",
+      "layout": "Title and Content",
+      "title": "Limitations: synthetic and narrow",
+      "bullets": [
+        "Only two groups and no external validation.",
+        "The numbers are invented for interface testing.",
+        "No confidence interval is reported."
+      ],
+      "notes": "The limitations are part of the example. There are only two groups, no external validation and no reported confidence interval. Every number is invented to test the command chain. I would not use this as evidence for any scientific claim.",
+      "claims": [
+        {
+          "claim": "Only two groups and no external validation.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The example has only two groups and no external validation."
+          }
+        },
+        {
+          "claim": "The numbers are invented for interface testing.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The numbers are invented for testing."
+          }
+        },
+        {
+          "claim": "No confidence interval is reported.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The interval is not reported because this is a synthetic example."
+          }
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "role": "conclusion",
+      "layout": "Title and Content",
+      "title": "Take-home: the example is synthetic",
+      "bullets": [
+        "The two means are 70.0% and 75.0%.",
+        "The difference is 5.0 percentage points.",
+        "A real conclusion would need a real dataset and independent validation."
+      ],
+      "notes": "To close, this example only demonstrates the workflow. The two invented means are 70.0 and 75.0 percent, a difference of 5.0 percentage points. The limitations state that there are only two groups and no external validation. I would need a real dataset, a pre-specified analysis and independent validation before making any claim.",
+      "claims": [
+        {
+          "claim": "The two means are 70.0% and 75.0%.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The two reported means are 70.0% and 75.0%."
+          }
+        },
+        {
+          "claim": "The difference is 5.0 percentage points.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "The difference is 5.0 percentage points."
+          }
+        },
+        {
+          "claim": "A real conclusion would need a real dataset and independent validation.",
+          "source": {
+            "type": "text",
+            "page": 1,
+            "section": "Results",
+            "quote": "Any real conclusion would require a real dataset, a pre-specified analysis and independent validation."
+          }
+        }
+      ]
+    }
+  ],
+  "uncertainties": [
+    "Synthetic example; all numbers are invented."
+  ],
+  "limitations": [
+    "Not a formal challenge case and not a scientific result."
+  ]
+}
