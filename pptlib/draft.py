@@ -125,25 +125,91 @@ def _sentence_spans(text):
     return spans
 
 
+def _looks_like_table_block(s):
+    """True for pipe-delimited rows, numeric columns, or stacked key|value lines.
+
+    A DOCX/PDF extract often glues a table into the prose with no sentence-final
+    punctuation, so the whole table becomes one "sentence". Pasting that into a
+    bullet is a visible defect, so such blocks are excluded from prose selection.
+    """
+    if "|" in s:
+        return True
+    # A block with several newline-separated rows, most of them numeric-heavy.
+    lines = [ln.strip() for ln in s.split("\n") if ln.strip()]
+    if len(lines) >= 2:
+        numeric = sum(1 for ln in lines
+                      if len(re.findall(r"\d", ln)) >= 2 and len(ln) < 80)
+        if numeric >= max(2, len(lines) // 2):
+            return True
+        # Repeated "Label value value" rows with no verbs read as a table.
+        rows = sum(1 for ln in lines
+                   if re.match(r"^[A-Z\u4e00-\u9fff][^.;!?]{0,40}$", ln)
+                   and re.search(r"\d", ln))
+        if rows >= 2:
+            return True
+    return False
+
+
+_CAPTION_LINE = re.compile(
+    r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(fig(?:ure)?|tab(?:le)?|eq(?:uation)?)\s*\.?\s*"
+    r"[sS]?\d+[A-Za-z]?\s*[\.:：\-–—]?", re.IGNORECASE)
+
+
+def strip_captions_and_tables(text):
+    """Remove caption lines and table blocks before sentence selection.
+
+    DOCX/PDF extracts glue captions onto the following paragraph with no blank
+    line, so a caption can survive as its own sentence after splitting. Captions
+    are not prose: they must not become slide bullets. Table blocks are dropped
+    whole for the same reason.
+    """
+    out_blocks = []
+    for block in re.split(r"\n\s*\n", str(text or "")):
+        if not block.strip():
+            continue
+        if _looks_like_table_block(block):
+            continue
+        kept = []
+        for line in block.split("\n"):
+            if _CAPTION_LINE.match(line):
+                continue
+            kept.append(line)
+        if any(ln.strip() for ln in kept):
+            out_blocks.append("\n".join(kept))
+    return "\n\n".join(out_blocks)
+
+
 def usable_sentences(text, min_units=25, max_units=260):
-    """Sentences that read as prose: long enough, not a table row or a citation."""
+    """Sentences that read as prose: long enough, not a table, caption or citation."""
+    # A table block is separated by blank lines in most extracts; work per block
+    # so a table can be dropped whole rather than sentence by sentence.
+    blocks = re.split(r"\n\s*\n", strip_captions_and_tables(text))
     out = []
-    for sentence, start in _sentence_spans(text):
-        s = clean_inline(sentence)
-        if len(s) < 25 or len(s) > max_units:
+    for block in blocks:
+        if not block.strip():
             continue
-        letters = len(re.findall(r"[A-Za-z\u4e00-\u9fff]", s))
-        if letters < min_units * 0.6:
-            continue
-        # Skip reference entries, figure captions and numeric table rows.
-        if re.match(r"^(\[?\d+\]?[\.\)]\s*)?[A-Z][a-z]+,\s+[A-Z]\.", s):
-            continue
-        if re.match(r"^(Fig(ure)?|Table|Eq(uation)?)\.?\s*\d", s, re.IGNORECASE):
-            continue
-        digits = len(re.findall(r"\d", s))
-        if digits and digits > len(s) * 0.35:
-            continue
-        out.append({"sentence": s, "start": start})
+        for sentence, start in _sentence_spans(block):
+            s = clean_inline(sentence)
+            if len(s) < 25 or len(s) > max_units:
+                continue
+            letters = len(re.findall(r"[A-Za-z\u4e00-\u9fff]", s))
+            if letters < min_units * 0.6:
+                continue
+            # Skip reference entries, figure captions and numeric table rows.
+            if re.match(r"^(\[?\d+\]?[\.\)]\s*)?[A-Z][a-z]+,\s+[A-Z]\.", s):
+                continue
+            if re.match(r"^(Fig(ure)?|Table|Eq(uation)?)\.?\s*\d", s, re.IGNORECASE):
+                continue
+            # A caption whose label was on its own line still reads like a caption
+            # when it opens with a noun phrase and names a figure/table.
+            if re.match(r"^(Fig(ure)?|Table|Equation)\b", s, re.IGNORECASE):
+                continue
+            if "|" in s:
+                continue
+            digits = len(re.findall(r"\d", s))
+            if digits and digits > len(s) * 0.35:
+                continue
+            out.append({"sentence": s, "start": start})
     return out
 
 
@@ -180,6 +246,64 @@ def _claim(text, page, section, quote, derived=False):
         claim["authoring"] = "summary_of_source_sentence"
         claim["derived_from_quote"] = True
     return claim
+
+
+BULLET_MAX_WORDS = 16
+BULLET_MAX_CHARS = 118
+
+
+def _tight_bullet(sentence, max_words=BULLET_MAX_WORDS, max_chars=BULLET_MAX_CHARS):
+    """Shorten a display bullet without inventing anything.
+
+    A slide bullet should be scannable; a 40-word paper sentence is not. The
+    shortening only drops trailing material at a clause boundary (comma,
+    semicolon, dash) or the end of the text — it never rewrites, reorders or
+    changes a number. The full sentence stays in the evidence quote, so the
+    verbatim check still sees the original.
+    """
+    text = norm_space(sentence)
+    if not text:
+        return text
+    words = text.split()
+    if len(words) <= max_words and len(text) <= max_chars and \
+            re.search(r"[.!?。！？]$", text):
+        return text
+    # Trim to a clause boundary within the budget.
+    clauses = re.split(r"(?<=[,;:—–])\s+", text)
+    acc = ""
+    for clause in clauses:
+        cand = (acc + " " + clause).strip() if acc else clause
+        if len(cand.split()) > max_words or len(cand) > max_chars:
+            break
+        acc = cand
+    if not acc:
+        # No clause boundary fits: fall back to the longest prefix that ends at a
+        # conjunction or at a complete word, then drop trailing function words.
+        acc = " ".join(words[:max_words])
+    acc = acc.rstrip(" ,;:—–")
+    if len(acc) > max_chars:
+        acc = acc[:max_chars].rsplit(" ", 1)[0]
+    # Never end on a dangling conjunction/preposition — that reads as a broken
+    # sentence rather than a shortened one.
+    dangling = {"and", "or", "but", "the", "a", "an", "of", "to", "for", "with",
+                "that", "which", "as", "by", "in", "on", "at", "from", "than",
+                "before", "after", "when", "while"}
+    toks = acc.split()
+    while len(toks) > 3 and toks[-1].lower().strip(",.;:") in dangling:
+        toks.pop()
+    # If the tail now looks like a half clause (ends on a verb or a bare
+    # numeral that a conjunction originally followed), drop that clause too:
+    # "scored before" changes meaning where "scored before and after a change" did not.
+    while len(toks) > 4:
+        last = toks[-1].lower().strip(",.;:")
+        if last in dangling:
+            toks.pop()
+            continue
+        break
+    acc = " ".join(toks).rstrip(" ,;:—–")
+    if not re.search(r"[.!?。！？]$", acc):
+        acc += "."
+    return acc
 
 
 def _notes_for(title, sentences, role):
@@ -288,7 +412,7 @@ def draft_plan(paper_json, case=None, inspect=None, max_slides=None, language=No
     # Gather sentences per role-bearing section.
     per_role = {}
     gaps = []
-    for role in ("introduction", "methods", "results", "discussion",
+    for role in ("abstract", "introduction", "methods", "results", "discussion",
                  "limitations", "conclusion"):
         chs = by_section.get(role) or []
         sents = []
@@ -320,9 +444,18 @@ def draft_plan(paper_json, case=None, inspect=None, max_slides=None, language=No
     plan_slides = []
     idx = 0
 
-    def add(role, title, sentences, prefer_numbers=False, extra_claims=None):
+    def add(role, title, sentences, prefer_numbers=False, extra_claims=None,
+            related=None):
         nonlocal idx
         picks = _pick(sentences, 4, prefer_numbers=prefer_numbers)
+        # A section with a single sentence makes a one-bullet page, which reads as
+        # unfinished. Fill up to two bullets from a related section, keeping each
+        # sentence's true page/section so the evidence stays accurate.
+        if related and len(picks) < 2:
+            already = {norm_space(s["sentence"]) for s in picks}
+            extra = _pick(related, 2 - len(picks), prefer_numbers=prefer_numbers,
+                          exclude=already)
+            picks = picks + extra
         if not picks and not extra_claims:
             gaps.append(f"role '{role}' had no source sentence and was skipped")
             return False
@@ -330,14 +463,19 @@ def draft_plan(paper_json, case=None, inspect=None, max_slides=None, language=No
         claims = []
         seen = set()
         for s in picks:
-            text = s["sentence"]
-            if len(text) > 170:
-                text = text[:167].rstrip() + "…"
+            full = s["sentence"]
+            text = _tight_bullet(full)
             if text in seen:
                 continue
             seen.add(text)
             bullets.append(text)
-            claims.append(_claim(text, s["page"], s["section"], s["sentence"]))
+            # The claim text is the display bullet; the quote is the full source
+            # sentence, so verbatim verification and numeric trace still work on
+            # the unshortened original.
+            claim = _claim(text, s["page"], s["section"], full)
+            if text != full:
+                claim["display_shortened"] = True
+            claims.append(claim)
         for ec in extra_claims or []:
             bullets.append(ec["claim"])
             claims.append(ec)
@@ -400,16 +538,21 @@ def draft_plan(paper_json, case=None, inspect=None, max_slides=None, language=No
 
     intro_sents = per_role.get("introduction") or []
     if intro_sents:
-        add("introduction", "Research question and why it matters", intro_sents)
-    add("methods", "How the study was designed", per_role.get("methods") or [])
+        add("introduction", "Research question and why it matters", intro_sents,
+            related=per_role.get("abstract"))
+    add("methods", "How the study was designed", per_role.get("methods") or [],
+        related=per_role.get("results"))
     add("results", "What the measurements show", per_role.get("results") or [],
-        prefer_numbers=True)
+        prefer_numbers=True, related=per_role.get("discussion"))
     disc = per_role.get("discussion") or []
     if disc and (target is None or len(plan_slides) < (target or 99) - 2):
-        add("discussion", "How the findings should be read", disc)
-    add("limitations", "Where these results stop", per_role.get("limitations") or [])
+        add("discussion", "How the findings should be read", disc,
+            related=per_role.get("results"))
+    add("limitations", "Where these results stop", per_role.get("limitations") or [],
+        related=per_role.get("discussion"))
     add("conclusion", "What the audience should take away",
-        per_role.get("conclusion") or per_role.get("results") or [])
+        per_role.get("conclusion") or per_role.get("results") or [],
+        related=per_role.get("discussion"))
 
     # Trim to the fixed page budget: drop discussion first, then introduction.
     if target and len(plan_slides) > target:

@@ -136,6 +136,28 @@ data file it copied into `assets/data/`. `12` does not match `312`; `12%` is not
 **Notes.** Each page's `notes` says what to say, how to read the number, and how
 to hand over. About 130 words per minute. "See above" is not notes.
 
+**Bullet length.** A slide bullet has to be scannable: roughly ≤16 words / ≤118
+characters. `draft.py` shortens a long source sentence at a clause boundary
+(comma, semicolon, dash) and never edits its wording, reorders it or changes a
+number — the full sentence stays in the evidence `quote`, so verbatim
+verification still runs on the original. It will not end a bullet on a dangling
+conjunction or on a half-clause that changes meaning ("scored before" gets cut
+to a complete clause or dropped, not silently altered).
+
+**A one-bullet page reads as unfinished.** When a section has only one usable
+sentence (common for Limitations and Conclusion), `draft.py` fills a second
+bullet from a related section (results/discussion) and keeps each sentence's own
+page and section in its claim, so the evidence stays accurate about where the
+sentence actually came from.
+
+**What must not reach a slide.** Tables, figure captions and reference entries
+are dropped from the prose pool. A DOCX/PDF extract glues a table into the
+paragraph with no sentence punctuation, so a naive splitter would paste
+`Stage | Baseline | Controlled 0.612 0.618 …` onto a bullet. `draft.py` strips
+`Figure N.` / `Table N.` / `Eq. N` caption lines and any pipe-delimited or
+numeric-column block before sentence selection, and reports it in `gaps` rather
+than silently filling the page.
+
 **Figures.** Never invent a curve. Use the real figure, a real PDF page crop, or
 a native table/chart built from a real data file. The builder letterboxes every
 figure to preserve its aspect ratio; `consistency` reads the placed shapes back

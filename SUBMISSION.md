@@ -115,6 +115,11 @@ PowerPoint COM（本机无 LibreOffice）。
   `base_theme_preserved: true`，`conformance` 通过，渲染 5 页、对齐一致。
 - **正向/负向对照**：`validators/positive_controls.py` 7/7 控制项按预期
   （1 项"正确稿必须全过"，6 项"注入缺陷必须被抓"）。
+- **真实感 DOCX 压测**（`tests/stress_docx_case.py`）：6 章节 DOCX + 图 + 表 +
+  6 页预算 → 6/6 证据 mapped、模板套用、继承完好、audit 32/32 零错误零警告。
+  这个压测暴露并修掉了两个只在真实材料出现的缺陷：DOCX 表格被当成"一句长文本"
+  混进结论页、图注（`Figure 1.` 换行后）被当成正文 bullet；已加表格/图注剥离，
+  bullet 也按从句边界收紧到 ≤16 词，完整原句仍留在 evidence 的 quote 里。
 - **可复现性**：同一输入两次运行，`deck.pptx` 与 `deck.pdf` 的 sha256 **完全相同**。
 - **官方 local-eval 闸门**：用题目配套的 `local-eval-skill`（依据官方评分表 + Harbor
   约定，仅标准库离线）对本包实测：**0 FAIL，本地可测分 56/56 满**（另需 15 分渲染项在

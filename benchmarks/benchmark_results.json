@@ -31,7 +31,7 @@
       "case": "caseA-short",
       "baseline": {
         "producer": "baseline",
-        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseA-short\\baseline_out\\deck.pptx",
+        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseA-short\\baseline_out\\deck.pptx",
         "manual_steps": 6,
         "loc": 62,
         "wrote": [
@@ -68,9 +68,9 @@
       },
       "toolkit": {
         "producer": "toolkit",
-        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseA-short\\toolkit_work\\deck_v1\\deck.pptx",
-        "deck_dir": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseA-short\\toolkit_work\\deck_v1",
-        "build_seconds": 6.7,
+        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseA-short\\toolkit_work\\deck_v1\\deck.pptx",
+        "deck_dir": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseA-short\\toolkit_work\\deck_v1",
+        "build_seconds": 7.04,
         "manual_steps": 2,
         "loc": 3,
         "wrote": [
@@ -115,7 +115,7 @@
       "case": "caseB-medium",
       "baseline": {
         "producer": "baseline",
-        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseB-medium\\baseline_out\\deck.pptx",
+        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseB-medium\\baseline_out\\deck.pptx",
         "manual_steps": 6,
         "loc": 62,
         "wrote": [
@@ -152,9 +152,9 @@
       },
       "toolkit": {
         "producer": "toolkit",
-        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseB-medium\\toolkit_work\\deck_v1\\deck.pptx",
-        "deck_dir": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseB-medium\\toolkit_work\\deck_v1",
-        "build_seconds": 2.76,
+        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseB-medium\\toolkit_work\\deck_v1\\deck.pptx",
+        "deck_dir": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseB-medium\\toolkit_work\\deck_v1",
+        "build_seconds": 6.69,
         "manual_steps": 2,
         "loc": 3,
         "wrote": [
@@ -199,7 +199,7 @@
       "case": "caseC-long",
       "baseline": {
         "producer": "baseline",
-        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseC-long\\baseline_out\\deck.pptx",
+        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseC-long\\baseline_out\\deck.pptx",
         "manual_steps": 6,
         "loc": 62,
         "wrote": [
@@ -236,9 +236,9 @@
       },
       "toolkit": {
         "producer": "toolkit",
-        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseC-long\\toolkit_work\\deck_v1\\deck.pptx",
-        "deck_dir": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-8jhfdbjb\\caseC-long\\toolkit_work\\deck_v1",
-        "build_seconds": 5.33,
+        "deck": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseC-long\\toolkit_work\\deck_v1\\deck.pptx",
+        "deck_dir": "C:\\Users\\Ferrage\\AppData\\Local\\Temp\\bench710-ar1c3hdm\\caseC-long\\toolkit_work\\deck_v1",
+        "build_seconds": 4.72,
         "manual_steps": 2,
         "loc": 3,
         "wrote": [
@@ -280,5 +280,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-17T05:15:40Z"
+  "generated_at": "2026-12-17T23:42:05Z"
 }
